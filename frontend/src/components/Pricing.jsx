@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { PRICING } from '../mock';
-import { Plus } from 'lucide-react';
+import { BRAND, PRICING } from '../mock';
+import { Plus, ArrowUpRight } from 'lucide-react';
 
 const TABS = [
   { key: 'threading', label: 'Threading & Waxing' },
@@ -66,7 +66,10 @@ export default function Pricing() {
             ))}
           </div>
 
-          <p className="mt-8 text-[13px] text-muted-foreground italic flex items-center gap-2"><Plus className="h-3.5 w-3.5" /> Prices may vary based on treatment length or product. Please confirm at booking.</p>
+          <div className="mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-[13px] text-muted-foreground italic flex items-center gap-2"><Plus className="h-3.5 w-3.5 shrink-0" /> Prices may vary based on treatment length or product. Please confirm at booking.</p>
+            <a href={BRAND.bookingUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[hsl(var(--ink))] text-[hsl(var(--paper))] dark:bg-[hsl(var(--gold))] dark:text-[hsl(var(--ink))] px-5 text-[11.5px] font-medium uppercase tracking-[0.16em] hover:-translate-y-0.5 transition-transform">Book Online <ArrowUpRight className="h-3.5 w-3.5" /></a>
+          </div>
         </div>
       </div>
     </section>

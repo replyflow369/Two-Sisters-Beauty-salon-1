@@ -73,15 +73,29 @@ export default function Services() {
                     <div className="absolute inset-0 bg-gradient-to-tr from-[hsl(var(--ink))]/40 to-transparent" />
                   </div>
                   <div className="relative">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[hsl(var(--gold))]/60 bg-[hsl(var(--gold))]/5 text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6 group-hover:scale-110">
-                      <s.icon className="h-5 w-5" strokeWidth={1.5} />
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[hsl(var(--gold))]/60 bg-[hsl(var(--gold))]/5 text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6 group-hover:scale-110">
+                        <s.icon className="h-5 w-5" strokeWidth={1.5} />
+                      </span>
+                      <div className="flex flex-wrap items-center justify-end gap-1.5">
+                        {s.popular && (
+                          <span className="rounded-full bg-[hsl(var(--gold))]/15 border border-[hsl(var(--gold))]/40 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))]">
+                            Popular
+                          </span>
+                        )}
+                        {s.priceFrom && (
+                          <span className="rounded-full bg-background/90 border border-border/80 px-2.5 py-1 text-[11px] font-medium text-foreground">
+                            {s.priceFrom}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                     <h3 className="font-display text-[32px] leading-tight mt-6">{s.title}</h3>
                     <p className="text-muted-foreground text-[15px] mt-3 max-w-[260px]">{s.copy}</p>
                   </div>
-                  <div className="relative mt-6 flex items-center justify-between">
-                    <span className="text-[12px] uppercase tracking-[0.24em] text-foreground/70 group-hover:text-foreground transition-colors">
-                      {isInternal ? 'View Treatment & Prices' : 'View Pricing'}
+                  <div className="relative mt-6 flex items-center justify-between gap-3">
+                    <span className="text-[12px] uppercase tracking-[0.22em] text-foreground/70 group-hover:text-foreground transition-colors">
+                      {isInternal ? 'Prices & Details' : 'View Pricing'}
                     </span>
                     <span className="h-10 w-10 rounded-full border border-border/80 inline-flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[hsl(var(--ink))] group-hover:text-[hsl(var(--paper))] group-hover:border-[hsl(var(--ink))] group-hover:rotate-45 dark:group-hover:bg-[hsl(var(--gold))] dark:group-hover:text-[hsl(var(--ink))]"><ArrowUpRight className="h-4 w-4" /></span>
                   </div>

@@ -55,7 +55,7 @@ function Slider({ item }) {
     <div>
       <div
         ref={wrapRef}
-        className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gray-200 cursor-ew-resize bg-white"
+        className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 cursor-ew-resize bg-card"
         onMouseDown={start}
         onMouseMove={move}
         onMouseUp={end}
@@ -89,7 +89,7 @@ function Slider({ item }) {
         />
 
         <div
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-11 w-11 rounded-full bg-white shadow-lg flex items-center justify-center"
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-11 w-11 rounded-full bg-background text-foreground border border-border/60 shadow-lg flex items-center justify-center"
           style={{ left: `${pos}%` }}
         >
           <ArrowLeftRight size={18} />
@@ -97,11 +97,11 @@ function Slider({ item }) {
       </div>
 
       <div className="mt-4">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-yellow-700">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))]">
           {item.treatment}
         </p>
 
-        <p className="mt-2 text-sm text-gray-700 leading-relaxed">
+        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
           {item.caption}
         </p>
       </div>
@@ -111,12 +111,12 @@ function Slider({ item }) {
 
 export default function BeforeAfter() {
   return (
-    <section id="before-after" className="py-20 bg-white">
+    <section id="before-after" className="py-20 bg-background">
       <div className="mx-auto max-w-[1240px] px-5">
         <div className="max-w-[760px] mb-14">
           <div className="flex items-center gap-3 mb-5">
-            <span className="w-10 h-px bg-yellow-500" />
-            <span className="text-[11px] uppercase tracking-[0.35em] text-yellow-700">
+            <span className="w-10 h-px bg-[hsl(var(--gold))]" />
+            <span className="text-[11px] uppercase tracking-[0.35em] text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))]">
               Before & After
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function BeforeAfter() {
             Small changes, <span className="italic">gently made.</span>
           </h2>
 
-          <p className="mt-5 text-gray-600 max-w-[560px]">
+          <p className="mt-5 text-muted-foreground max-w-[560px]">
             Drag the slider to see the difference. Every treatment is designed
             to look natural—the kind of result people notice, but can never
             quite place.

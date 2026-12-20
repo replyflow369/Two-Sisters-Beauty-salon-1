@@ -12,7 +12,7 @@ export default function Contact() {
             <span className="text-[11px] uppercase tracking-[0.35em] text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold-soft))]">Contact</span>
           </div>
           <h2 className="font-display text-[clamp(40px,5vw,60px)] leading-[1.02] tracking-tight">Visit Two Sisters <span className="italic">Beauty Salon.</span></h2>
-          <p className="mt-6 text-muted-foreground max-w-[440px]">Tucked into Richmond on Stanmore Road — a short drive from Central Christchurch. Walk-ins welcome when we’re free.</p>
+          <p className="mt-6 text-muted-foreground max-w-[440px]">Tucked into Richmond on Stanmore Road — a short drive from Central Christchurch. {BRAND.parkingNote}. {BRAND.walkInsNote}.</p>
 
           <div className="mt-10 grid sm:grid-cols-2 gap-5">
             {[
@@ -40,7 +40,15 @@ export default function Contact() {
           </div>
 
           {/* Map */}
-          <div className="mt-10 rounded-2xl overflow-hidden border border-border/70 h-[280px]">
+          <div className="mt-8 flex flex-wrap gap-2">
+            {BRAND.nearbySuburbs.map((suburb) => (
+              <span key={suburb} className="rounded-full border border-border/70 bg-background px-3 py-1 text-[11.5px] text-muted-foreground">
+                {suburb}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl overflow-hidden border border-border/70 h-[280px]">
             <iframe
               title="Two Sisters Beauty Salon map"
               src="https://www.google.com/maps?q=327+Stanmore+Road,+Richmond,+Christchurch+8013&output=embed"
@@ -62,7 +70,7 @@ export default function Contact() {
           </ul>
           <div className="hairline my-8" />
           <p className="text-muted-foreground text-[14.5px]">Prefer to book online? Our real-time booking is available 24/7.</p>
-          <a href={BRAND.bookingUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 pl-6 pr-2 h-13 rounded-full bg-[hsl(var(--ink))] text-[hsl(var(--paper))] dark:bg-[hsl(var(--gold))] dark:text-[hsl(var(--ink))] font-medium uppercase tracking-[0.16em] text-[12px] transition-all hover:-translate-y-0.5 h-14">Book now<span className="h-11 w-11 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--ink))] dark:bg-[hsl(var(--ink))] dark:text-[hsl(var(--gold))] inline-flex items-center justify-center"><ArrowUpRight className="h-4 w-4" /></span></a>
+          <a href={BRAND.bookingUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 pl-6 pr-2 rounded-full bg-[hsl(var(--ink))] text-[hsl(var(--paper))] dark:bg-[hsl(var(--gold))] dark:text-[hsl(var(--ink))] font-medium uppercase tracking-[0.16em] text-[12px] transition-all hover:-translate-y-0.5 h-14">Book now<span className="h-11 w-11 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--ink))] dark:bg-[hsl(var(--ink))] dark:text-[hsl(var(--gold))] inline-flex items-center justify-center"><ArrowUpRight className="h-4 w-4" /></span></a>
         </aside>
       </div>
     </section>

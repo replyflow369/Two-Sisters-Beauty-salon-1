@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from './components/ui/sonner';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
@@ -8,6 +8,10 @@ import TrustBar from './components/TrustBar';
 import Services from './components/Services';
 import BeforeAfter from './components/BeforeAfter';
 import Experience from './components/Experience';
+import Team from './components/Team';
+import Reviews from './components/Reviews';
+import GiftVouchers from './components/GiftVouchers';
+import MobileBar from './components/MobileBar';
 import Process from './components/Process';
 import Gallery from './components/Gallery';
 import Pricing from './components/Pricing';
@@ -46,6 +50,18 @@ function useScrollReveal() {
   }, []);
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) { el.scrollIntoView({ behavior: 'smooth' }); return; }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
 function useTheme() {
   useEffect(() => {
     const saved = localStorage.getItem('tsb-theme');
@@ -71,10 +87,13 @@ const Home = () => {
         <TrustBar />
         <Services />
         <BeforeAfter />
+        <Team />
+        <Reviews />
         <Experience />
         <Process />
         <Gallery />
         <Pricing />
+        <GiftVouchers />
         <FAQ />
         <Booking />
         <Contact />
@@ -82,6 +101,7 @@ const Home = () => {
       <Footer />
       <Toaster />
       <Concierge />
+      <MobileBar />
     </div>
   );
 };
@@ -89,6 +109,7 @@ const Home = () => {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/treatments" element={<Treatments />} />

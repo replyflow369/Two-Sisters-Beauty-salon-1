@@ -1,13 +1,14 @@
 
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Phone, MapPin, ArrowUpRight, Star } from 'lucide-react';
 import { BRAND, NAV } from '../mock';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,7 +31,7 @@ export default function Navigation() {
   }, [open]);
 
   const getNavHref = (href) => {
-    if (href.startsWith('#') && window.location.pathname !== '/') {
+    if (href.startsWith('#') && pathname !== '/') {
       return `/${href}`;
     }
     return href;
@@ -47,9 +48,15 @@ export default function Navigation() {
             </a>
             <span className="opacity-70">{BRAND.address}</span>
           </div>
-          <span className="uppercase tracking-[0.28em] text-[10px] text-[hsl(var(--gold-soft))]">
-            Richmond · Christchurch
-          </span>
+          <div className="flex items-center gap-5">
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[hsl(var(--gold-soft))]">
+              <Star className="h-3 w-3 fill-current" />
+              {BRAND.rating} ({BRAND.reviewCount} Google Reviews)
+            </span>
+            <span className="uppercase tracking-[0.28em] text-[10px] text-white/75">
+              {BRAND.walkInsNote}
+            </span>
+          </div>
         </div>
       </div>
 

@@ -32,7 +32,7 @@ export default function Gallery() {
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--ink))]/70 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
-              <figcaption className="absolute left-4 bottom-4 text-white text-[11px] uppercase tracking-[0.28em] translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+              <figcaption className="absolute left-4 bottom-4 text-white text-[11px] uppercase tracking-[0.28em] translate-y-0 opacity-100 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-500">
                 <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[hsl(var(--gold-soft))]" /> {g.tag}</span>
               </figcaption>
             </figure>

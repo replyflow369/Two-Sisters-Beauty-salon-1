@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { ArrowUpRight, Sparkles, Phone, MapPin } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Phone, MapPin, Star, Calendar } from 'lucide-react';
 import { BRAND, HERO_IMAGE } from '../mock';
 import SplitText from './motion/SplitText';
 import MagneticButton from './motion/MagneticButton';
@@ -16,8 +16,8 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10">
         <img
           src={HERO_IMAGE}
-          alt="Interior of Two Sisters Beauty Salon in Christchurch"
-          className="h-full w-full object-cover object-[65%_50%] sm:object-center kenburns"
+          alt="Two Sisters Beauty Salon storefront at 327 Stanmore Road, Richmond, Christchurch"
+          className="h-full w-full object-cover object-center kenburns"
         />
 
         <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[hsl(var(--ink))]/95 via-[hsl(var(--ink))]/72 to-transparent" />
@@ -87,13 +87,20 @@ export default function Hero() {
 </div>
 
 
-          {/* Booking badge */}
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3 py-2 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--gold))]" />
-
-            <span className="text-[10px] uppercase tracking-[0.32em] text-white/85 sm:text-[11px]">
-              Christchurch Beauty Salon · Bookings Available
-            </span>
+          {/* Rating & Special Hours badges */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a href="#reviews" className="inline-flex items-center gap-2 rounded-full border border-[hsl(var(--gold))]/45 bg-[hsl(var(--gold))]/15 px-3.5 py-2 backdrop-blur-md hover:bg-[hsl(var(--gold))]/25 transition-colors">
+              <Star className="h-3.5 w-3.5 text-[hsl(var(--gold))] fill-current" />
+              <span className="text-[11px] font-medium text-white">
+                {BRAND.rating}★ ({BRAND.reviewCount} Google Reviews)
+              </span>
+            </a>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 backdrop-blur-md">
+              <Calendar className="h-3.5 w-3.5 text-[hsl(var(--gold-soft))]" />
+              <span className="text-[11px] text-white/90">
+                {BRAND.specialHoursNote}
+              </span>
+            </div>
           </div>
 
           {/* SEO Heading */}
@@ -141,7 +148,7 @@ export default function Hero() {
 
           {/* Supporting text */}
           <p className="mt-6 text-[12px] tracking-wide text-white/60">
-            Christchurch · Online Booking · Personalised Beauty Care
+            {BRAND.parkingNote} · {BRAND.walkInsNote}
           </p>
 
         </div>

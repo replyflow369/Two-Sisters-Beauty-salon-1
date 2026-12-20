@@ -7,7 +7,7 @@ import MagneticButton from './motion/MagneticButton';
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[hsl(var(--ink))] text-[hsl(var(--paper))] overflow-hidden grain">
+    <footer className="relative bg-[hsl(var(--ink))] text-[hsl(var(--paper))] overflow-hidden grain pb-16 md:pb-0">
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-[hsl(var(--gold))]/8 blur-[140px]" />
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-6 pt-20 sm:pt-24 pb-14 sm:pb-16 border-b border-white/10">
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-6 py-16 grid lg:grid-cols-4 gap-10">
+      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-6 py-16 grid lg:grid-cols-5 gap-10">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">
             <span className="h-11 w-11 rounded-full border border-[hsl(var(--gold))]/60 inline-flex items-center justify-center font-serif italic text-[hsl(var(--gold-soft))]">

@@ -1,5 +1,14 @@
-// Two Sisters Beauty Salon — content source of truth (mock data)
+// Two Sisters Beauty Salon — content source of truth
 import { Sparkles, Flower2, Sun, Hand, Footprints, Gem, ShieldCheck, HeartHandshake, Clock3, Award } from 'lucide-react';
+
+const isSpecialSundayOpen = (() => {
+  try {
+    const todayNZ = new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date());
+    return todayNZ <= '2026-12-20';
+  } catch {
+    return false;
+  }
+})();
 
 export const BRAND = {
   name: 'Two Sisters',
@@ -8,20 +17,45 @@ export const BRAND = {
   phone: '03 930 0449',
   phoneHref: 'tel:+6439300449',
   email: 'twosistersbeautychch@gmail.com',
+  rating: '5.0',
+  reviewCount: 13,
+  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Two+Sisters+Beauty+Salon+327+Stanmore+Road+Richmond+Christchurch+8013',
+  parkingNote: 'Free street parking on Stanmore Road & Avalon Street',
+  walkInsNote: 'Walk-ins welcome when available',
+  specialHoursNote: isSpecialSundayOpen ? 'Open Sunday 20 Dec 2026 — then closed Sundays' : 'Closed Sundays · Bookings 24/7 online',
   hours: [
     { day: 'Monday – Friday', time: '9:00 am – 6:00 pm' },
     { day: 'Saturday', time: '9:00 am – 6:00 pm' },
-    { day: 'Sunday', time: 'Closed' },
+    ...(isSpecialSundayOpen
+      ? [
+          { day: 'Sunday (20 Dec 2026 only)', time: 'Open — special holiday hours' },
+          { day: 'Sunday (ongoing)', time: 'Closed' },
+        ]
+      : [{ day: 'Sunday', time: 'Closed' }]),
+  ],
+  nearbySuburbs: [
+    'Richmond',
+    'Edgeware',
+    'Shirley',
+    'Linwood',
+    'Mairehau',
+    'St Albans',
+    'Avonside',
+    'Christchurch CBD',
   ],
   bookingUrl: 'https://bookings.gettimely.com/twosistersbeautysalon/bb/book',
+  // Once Gift Vouchers are turned on in Timely (Setup -> Sales Tools -> Gift Vouchers),
+  // replace this mailto link with your live Timely purchase URL (typically):
+  // 'https://bookings.gettimely.com/twosistersbeautysalon/bb/purchase'
+  giftVoucherUrl: 'mailto:twosistersbeautychch@gmail.com?subject=Gift%20Voucher%20Enquiry%20%E2%80%93%20Two%20Sisters%20Beauty%20Salon',
 };
 
 export const NAV = [
   { label: 'Services', href: '#services' },
-  { label: 'Before & After', href: '#before-after' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Team', href: '#team' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Pricing', href: '#pricing' },
+  { label: 'Vouchers', href: '#vouchers' },
   { label: 'Visit', href: '#contact' },
 ];
 
@@ -33,15 +67,74 @@ export const TRUST = [
 ];
 
 export const SERVICES = [
-  { icon: Flower2, key: 'threading', title: 'Threading & Waxing', copy: 'Precise brow shaping and full-body waxing for a clean, polished finish.', image: 'https://images.unsplash.com/photo-1548902378-2ec44c906391?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85' },
-  { icon: Sparkles, key: 'brows', title: 'Brows & Lashes', copy: 'Henna brows, lash lifts and tinting to define and enhance your natural look.', image: 'https://images.unsplash.com/photo-1639629509821-c54cdd984227?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85' },
-  { icon: Sun, key: 'facials', title: 'Facials', copy: 'Relaxing treatments designed to cleanse, hydrate and brighten your skin.', image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85' },
-  { icon: Hand, key: 'manicure', title: 'Manicure', copy: 'Express to classic manicures, gel finishes and nail art for neat hands.', image: 'https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwbWFuaWN1cmV8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85' },
-  { icon: Footprints, key: 'pedicure', title: 'Pedicure', copy: 'Express to classic pedicures with a relaxing massage add-on for tired feet.', image: 'https://images.pexels.com/photos/34997574/pexels-photo-34997574.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940' },
-  { icon: Gem, key: 'piercing', title: 'Piercing', copy: 'Ear and nose piercing, including cubic zirconia and mirror ball options.', image: 'https://images.unsplash.com/photo-1643684391140-c5056cfd3436?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85' },
+  {
+    icon: Flower2,
+    key: 'threading',
+    title: 'Threading & Waxing',
+    priceFrom: 'From $8',
+    popular: true,
+    copy: 'Precise brow shaping and full-body waxing for a clean, polished finish.',
+    image: 'https://images.unsplash.com/photo-1548902378-2ec44c906391?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85',
+  },
+  {
+    icon: Sparkles,
+    key: 'brows',
+    title: 'Brows & Lashes',
+    priceFrom: 'From $12',
+    popular: true,
+    copy: 'Henna brows, lash lifts and tinting to define and enhance your natural look.',
+    image: 'https://images.unsplash.com/photo-1639629509821-c54cdd984227?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85',
+  },
+  {
+    icon: Sun,
+    key: 'facials',
+    title: 'Facials',
+    priceFrom: 'From $55',
+    popular: true,
+    copy: 'Relaxing treatments designed to cleanse, hydrate and brighten your skin.',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85',
+  },
+  {
+    icon: Hand,
+    key: 'manicure',
+    title: 'Manicure',
+    priceFrom: 'From $12',
+    popular: false,
+    copy: 'Express to classic manicures, gel finishes and nail art for neat hands.',
+    image: 'https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwbWFuaWN1cmV8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85',
+  },
+  {
+    icon: Footprints,
+    key: 'pedicure',
+    title: 'Pedicure',
+    priceFrom: 'From $15',
+    popular: false,
+    copy: 'Express to classic pedicures with a relaxing massage add-on for tired feet.',
+    image: 'https://images.pexels.com/photos/34997574/pexels-photo-34997574.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  },
+  {
+    icon: Gem,
+    key: 'piercing',
+    title: 'Piercing',
+    priceFrom: 'From $45',
+    popular: false,
+    copy: 'Ear and nose piercing, including cubic zirconia and mirror ball options.',
+    image: 'https://images.unsplash.com/photo-1643684391140-c5056cfd3436?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85',
+  },
 ];
 
 export const STATS = [];
+
+export const TEAM = [
+  {
+    name: 'Jalpa Patel',
+    role: 'Lead Beautician & Co-Owner',
+    experience: 'Trained Beautician · 6+ Years NZ Experience',
+    photo: '/team/jalpa-patel.jpg',
+    bio: 'Jalpa specializes in precision eyebrow threading, brow shaping, lash lifts, facials, and waxing, bringing a gentle touch and keen eye for detail to every appointment. She is dedicated to helping every client leave feeling refreshed, confident, and cared for.',
+    specialties: ['Eyebrow Threading', 'Brow Shaping', 'Lash Lifts', 'Facials', 'Waxing'],
+  },
+];
 
 export const PROCESS = [
   { step: '01', title: 'Consult', copy: 'A calm chat about your skin, style and what would make you feel your best.' },
@@ -51,25 +144,51 @@ export const PROCESS = [
 ];
 
 export const GALLERY = [
-  { src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85', tag: 'Facials', size: 'tall' },
-  { src: 'https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwbWFuaWN1cmV8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85', tag: 'Manicure', size: 'wide' },
-  { src: 'https://images.unsplash.com/photo-1548902378-2ec44c906391?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85', tag: 'Lashes', size: 'square' },
-  { src: 'https://images.pexels.com/photos/34997574/pexels-photo-34997574.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', tag: 'French', size: 'square' },
-  { src: 'https://images.unsplash.com/photo-1643684391140-c5056cfd3436?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxzcGElMjBmYWNpYWx8ZW58MHx8fHwxNzg5OTAwMTIyfDA&ixlib=rb-4.1.0&q=85', tag: 'Massage', size: 'wide' },
-  { src: 'https://images.unsplash.com/photo-1639629509821-c54cdd984227?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxleWVsYXNoJTIwZXh0ZW5zaW9ufGVufDB8fHx8MTc4OTkwMDEyOHww&ixlib=rb-4.1.0&q=85', tag: 'Brows', size: 'tall' },
+  { src: '/salon/treatment-room.jpg', tag: 'Treatment Room', size: 'tall' },
+  { src: '/salon/storefront.jpg', tag: '327 Stanmore Rd', size: 'wide' },
+  { src: '/salon/waiting-lounge.jpg', tag: 'Waiting Lounge', size: 'tall' },
+  { src: '/salon/pedicure-suite.jpg', tag: 'Pedicure Suite', size: 'square' },
+  { src: '/salon/manicure-bar.jpg', tag: 'Manicure Bar', size: 'square' },
+  { src: '/salon/services-poster.jpg', tag: 'Our Services', size: 'square' },
 ];
 
-export const TESTIMONIALS = [];
+export const TESTIMONIALS = [
+  {
+    name: 'Madeleine Vonstein',
+    badge: 'Local Guide · Google Review',
+    service: 'Full Body Wax & Pedicure',
+    quote: 'Two Sisters Beauty in Richmond has quickly become my preferred local salon. The salon is immaculate, and the ambient music creates a calm, welcoming atmosphere. My therapist, the Owner is warm, courteous, and clearly experienced. She uses high-quality wax and worked with impressive efficiency—delivering results that were both prompt and thorough.',
+  },
+  {
+    name: 'Anya K',
+    badge: 'Local Guide · Google Review',
+    service: 'Express Facial & Face Waxing',
+    quote: 'I had a lovely treatment today - express facial and face waxing. The waxing was soo comfortable and clean, very professional. The facial was also really nice, I enjoyed the lemon-scented lotion at the end. Was a great boost of vibrancy. Would be back for sure, great local business!!!',
+  },
+  {
+    name: 'H R',
+    badge: 'Local Guide · Google Review',
+    service: 'Eyebrow Shaping & Threading',
+    quote: 'I’ve always struggled to find someone who truly listens and understands my concerns when it comes to my naturally uneven and patchy eyebrows. She was so attentive, welcoming and clearly has years of experience. I finally walked away feeling genuinely happy with my brows! I can’t recommend this new business enough.',
+  },
+  {
+    name: 'Rumbi Ziyambi',
+    badge: 'Google Review',
+    service: 'Eyebrow Threading',
+    quote: 'Very modern and clean space. Great and fast service. Friendly lady. Definitely recommend.',
+  },
+];
 
 export const FAQ = [
-  { q: 'Do I need to book in advance?', a: 'We recommend booking a few days ahead, especially for Saturdays. Online booking through our system is the quickest way to secure your preferred time.' },
+  { q: 'Do I need to book in advance?', a: 'We recommend booking a few days ahead, especially for Saturdays. Walk-ins are also welcome when we are available. Online booking through Timely is the quickest way to secure your preferred time.' },
+  { q: 'Is there parking nearby?', a: 'Yes — free street parking is available along Stanmore Road and nearby Avalon Street, just steps from the salon.' },
   { q: 'What products do you use?', a: 'We work with skin-friendly, professional-grade products chosen for their results and gentleness. If you have sensitive skin, please let us know at consultation.' },
   { q: 'Can I combine treatments in one visit?', a: 'Absolutely — many clients pair a facial with brow shaping or a manicure. Our team will help you build the perfect combination and time it thoughtfully.' },
   { q: 'What is your cancellation policy?', a: 'A courteous 24 hours notice is appreciated so we can offer your slot to another client. We understand life happens — please just get in touch.' },
-  { q: 'Do you offer gift vouchers?', a: 'Yes. Vouchers are a beautiful way to gift a treatment. Ask us in salon or by email and we will arrange one for you.' },
+  { q: 'Do you offer gift vouchers?', a: 'Yes. Vouchers are a thoughtful way to gift a facial, brow treatment, manicure or pedicure. Enquire in salon, by phone or email and we will arrange one for you.' },
 ];
 
-export const HERO_IMAGE = 'https://images.pexels.com/photos/13068377/pexels-photo-13068377.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940';
+export const HERO_IMAGE = '/salon/storefront.jpg';
 
 export const PRICING = {
   threading: {
