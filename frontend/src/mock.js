@@ -47,7 +47,7 @@ export const BRAND = {
   // Once Gift Vouchers are turned on in Timely (Setup -> Sales Tools -> Gift Vouchers),
   // replace this mailto link with your live Timely purchase URL (typically):
   // 'https://bookings.gettimely.com/twosistersbeautysalon/bb/purchase'
-  giftVoucherUrl: 'mailto:twosistersbeautychch@gmail.com?subject=Gift%20Voucher%20Enquiry%20%E2%80%93%20Two%20Sisters%20Beauty%20Salon',
+  giftVoucherUrl: https://bookings.gettimely.com/twosistersbeautysalon/bb/purchase?giftVoucherId=407652,
 };
 
 export const NAV = [
