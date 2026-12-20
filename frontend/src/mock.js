@@ -131,8 +131,19 @@ export const TEAM = [
     role: 'Lead Beautician & Co-Owner',
     experience: 'Trained Beautician · 6+ Years NZ Experience',
     photo: '/team/jalpa-patel.jpg',
-    bio: 'Jalpa specializes in precision eyebrow threading, brow shaping, lash lifts, facials, and waxing, bringing a gentle touch and keen eye for detail to every appointment. She is dedicated to helping every client leave feeling refreshed, confident, and cared for.',
-    specialties: ['Eyebrow Threading', 'Brow Shaping', 'Lash Lifts', 'Facials', 'Waxing'],
+    bio: 'Jalpa specializes in precision eyebrow threading, brow shaping, henna brows, lash lifts, facials, waxing, manicures, pedicures, ear & nose piercing, and men’s grooming—bringing a gentle touch and keen eye for detail to every appointment. She is dedicated to helping every client leave feeling refreshed, confident, and cared for.',
+    specialties: [
+      'Eyebrow Threading',
+      'Brow Shaping',
+      'Henna Brows',
+      'Lash Lifts',
+      'Facials',
+      'Waxing',
+      'Manicures',
+      'Pedicures',
+      'Ear & Nose Piercing',
+      'Men’s Grooming',
+    ],
   },
 ];
 
