@@ -32,7 +32,7 @@ export default function GiftVouchers() {
                   className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[hsl(var(--gold))] px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-[hsl(var(--ink))] transition-all hover:-translate-y-0.5 hover:bg-[hsl(var(--gold-soft))]"
                 >
                   <Gift className="h-4 w-4" />
-                  <span>Enquire About a Voucher</span>
+                  <span>Buy Gift Voucher Online</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
                 </a>
 
